@@ -16,7 +16,7 @@ type Props = {
 };
 
 /**
- * Cabeçalho fixo. No topo fica transparente sobre a abertura escura; ao rolar ganha fundo creme.
+ * Cabeçalho fixo, sempre branco (telefone e WhatsApp sempre legíveis); ao rolar ganha sombra.
  * A linha de baixo é um cano que "enche de água" conforme a leitura avança.
  * O menu do celular fica FORA do <header> (o desfoque do header prenderia o position: fixed).
  * Com o menu aberto, o header sobe para z-[70], acima do menu (z-[60]): o z do botão só vale dentro do header,
@@ -71,14 +71,14 @@ export function Cabecalho({ logoClaro, logoEscuro, servicos, whats, tel, telText
     return () => window.removeEventListener("keydown", esc);
   }, [aberto]);
 
-  const solido = rolou && !aberto;
+  const solido = !aberto;
   const ativo = (c: string) => pathname === c || pathname.startsWith(c + "/");
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 ${aberto ? "z-[70]" : "z-50"} transition-[background-color,box-shadow,color] duration-500 ${
-          solido ? "bg-creme/96 text-grafite shadow-[0_1px_0_rgb(0_0_0/0.06)] backdrop-blur-xl" : "bg-transparent text-osso"
+          solido ? `bg-osso text-grafite ${rolou ? "shadow-[0_6px_24px_-12px_rgb(16_32_28/0.25)]" : "shadow-[0_1px_0_var(--color-linha)]"}` : "bg-transparent text-osso"
         }`}
       >
         <div className="wrap flex h-[4.75rem] items-center justify-between gap-6">
@@ -94,7 +94,7 @@ export function Cabecalho({ logoClaro, logoEscuro, servicos, whats, tel, telText
                   <Link
                     href={n.caminho}
                     aria-current={ativo(n.caminho) ? "page" : undefined}
-                    className={`rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors ${
+                    className={`whitespace-nowrap rounded-full px-3 py-2.5 text-[0.95rem] font-medium transition-colors xl:px-4 ${
                       ativo(n.caminho)
                         ? solido
                           ? "bg-tinta text-osso"
@@ -117,7 +117,7 @@ export function Cabecalho({ logoClaro, logoEscuro, servicos, whats, tel, telText
                 href={tel}
                 data-evento="telefone_click"
                 data-local="cabecalho"
-                className="hidden font-mono text-sm tracking-wide xl:inline-block xl:px-3"
+                className="hidden items-center gap-2 whitespace-nowrap px-3 font-display text-[1.05rem] font-bold md:inline-flex lg:hidden xl:inline-flex"
               >
                 {telTexto}
               </a>

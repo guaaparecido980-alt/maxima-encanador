@@ -13,7 +13,7 @@ export default function NaoEncontrada() {
     <section className="escuro brilho grao min-h-[80svh]" aria-labelledby="titulo-404">
       <div className="wrap pb-24 pt-36 md:pt-44">
         <p className="rotulo">Erro 404</p>
-        <h1 id="titulo-404" className="display mt-6 max-w-4xl text-[clamp(3rem,9vw,7.5rem)]">
+        <h1 id="titulo-404" className="display mt-6 max-w-4xl text-[clamp(2.3rem,5.4vw,4.3rem)]">
           Esse cano não leva a <em>lugar nenhum.</em>
         </h1>
         <p className="lead mt-8 max-w-xl text-nevoa">

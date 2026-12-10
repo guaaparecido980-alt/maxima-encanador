@@ -19,20 +19,6 @@ export const etapasAtendimento = [
   },
 ];
 
-/** Sintomas que aparecem na faixa em movimento da home. */
-export const sintomas = [
-  "torneira pingando",
-  "conta de água alta",
-  "pia parada",
-  "mancha na parede",
-  "descarga correndo",
-  "esgoto voltando",
-  "registro travado",
-  "ralo com cheiro",
-  "cano estourado",
-  "caixa de gordura cheia",
-];
-
 export const faqGeral = [
   {
     pergunta: "Vocês atendem 24 horas mesmo?",

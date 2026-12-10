@@ -52,7 +52,7 @@ export default function Servicos() {
             imediato
             texto="Do pingo na torneira à rede do prédio."
             destaque="à rede do prédio."
-            className="display mt-6 max-w-5xl text-[clamp(3rem,8.4vw,7rem)]"
+            className="display mt-6 max-w-5xl text-[clamp(2.3rem,5.4vw,4.3rem)]"
           />
           <p className="lead entra mt-8 max-w-2xl text-nevoa" style={{ ["--d" as string]: "0.5s" }}>
             Cada serviço tem uma página com os sinais do problema, como a Máxima trabalha e as dúvidas mais comuns. Escolha o
@@ -68,7 +68,7 @@ export default function Servicos() {
               <Link href={`/servicos/${s.slug}`} className="group grid items-center gap-6 py-10 md:grid-cols-12 md:py-12">
                 <span className="font-mono text-sm text-musgo md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                 <span className="md:col-span-6">
-                  <h2 className="font-display text-[clamp(2.3rem,5vw,4rem)] leading-none text-tinta transition-colors duration-500 group-hover:text-cobre-escuro">
+                  <h2 className="font-display text-[clamp(2.3rem,5.4vw,4.3rem)] leading-none text-tinta transition-colors duration-500 group-hover:text-cobre-escuro">
                     {s.nomeCurto}
                   </h2>
                   <span className="mt-3 block max-w-xl text-musgo">{s.resumo}</span>

@@ -93,7 +93,7 @@ export function ChamadaFinal({
           texto={titulo}
           destaque={destaque}
           id="titulo-chamada"
-          className="display mt-6 max-w-5xl text-[clamp(3rem,9vw,8rem)]"
+          className="display mt-6 max-w-5xl text-[clamp(2.3rem,5.4vw,4.3rem)]"
         />
         <div className="mt-12 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
           <BotaoWhats local="chamada-final" variante="claro" mensagem={mensagem} servico={servico} />

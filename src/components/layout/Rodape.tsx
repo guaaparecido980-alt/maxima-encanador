@@ -76,13 +76,6 @@ export function Rodape() {
         </div>
       </div>
 
-      {/* Nome gigante que "sai do cano" */}
-      <div className="wrap" aria-hidden="true">
-        <p className="select-none font-display text-[clamp(4.5rem,21vw,19rem)] italic leading-[0.8] tracking-[-0.04em] text-osso/[0.06]">
-          Máxima
-        </p>
-      </div>
-
       <div className="border-t border-linha-escura">
         <div className="wrap flex flex-col gap-3 py-6 text-[0.85rem] text-nevoa sm:flex-row sm:items-center sm:justify-between">
           <p>

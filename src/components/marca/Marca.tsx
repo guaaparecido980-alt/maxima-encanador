@@ -40,7 +40,7 @@ export function Marca({ claro = false }: { claro?: boolean }) {
     <span className="flex items-center gap-2.5">
       <Monograma className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
       <span className="flex flex-col leading-none">
-        <span className={`font-display text-[1.65rem] italic tracking-[-0.01em] ${claro ? "text-osso" : "text-tinta"}`}>
+        <span className={`font-display text-[1.6rem] font-extrabold tracking-[-0.03em] ${claro ? "text-osso" : "text-tinta"}`}>
           Máxima
         </span>
         <span

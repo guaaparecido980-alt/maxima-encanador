@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* ───────── Design DNA "Cobre & Pátina" (ver docs/DESIGN.md) ─────────
-   Cobre = o material do encanador. Pátina = o verde que o cobre ganha com o tempo.
-   Creme = papel de projeto. Cantos arredondados como cano, nunca chanfrados. */
+/* ───────── Design DNA "Cobre & Pátina", versão de serviço (ver docs/DESIGN.md) ─────────
+   Fundo claro, títulos em Archivo forte e reto, verde pátina nas faixas, cobre só nos botões.
+   Objetivo: parecer empresa de serviço séria (telefone à vista, fatos curtos), não revista. */
 @theme {
-  --color-tinta: #0d1714;
+  --color-tinta: #10201c;
   --color-tinta-2: #12211d;
   --color-patina-escura: #143029;
   --color-patina: #1f5247;
@@ -14,15 +14,15 @@
   --color-cobre-forte: #a4562f; /* fundo de botão com texto branco: 5,1:1 */
   --color-cobre-escuro: #8a4622; /* texto sobre creme: 6,1:1 */
   --color-cobre-claro: #e8a57a; /* texto sobre tinta: 8,9:1 */
-  --color-creme: #f3ede3;
-  --color-osso: #faf7f2;
+  --color-creme: #f5f7f5;
+  --color-osso: #ffffff;
   --color-grafite: #1b2321;
-  --color-musgo: #55625d; /* texto secundário sobre creme: 5,6:1 */
+  --color-musgo: #4c5a55; /* texto secundário sobre o fundo claro: 6,8:1 */
   --color-nevoa: #b7c6c0; /* texto secundário sobre tinta: 10:1 */
-  --color-linha: #ddd3c5;
-  --color-linha-escura: #263a35;
+  --color-linha: #dde3e0;
+  --color-linha-escura: #2a5047;
 
-  --font-display: var(--font-serif), "Times New Roman", serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -93,33 +93,35 @@ body {
   /* ── Tipografia ── */
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 0.96;
-    letter-spacing: -0.022em;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
+  /* Títulos sem trecho destacado em outra cor: a frase inteira tem o mesmo peso */
   .display em,
   .h2 em {
-    font-style: italic;
-    color: var(--color-cobre-escuro);
-  }
-  .escuro .display em,
-  .escuro .h2 em {
-    color: var(--color-cobre-claro);
+    font-style: normal;
+    color: inherit;
   }
   .h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.3rem, 5.6vw, 4.4rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
   .h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.55rem, 2.6vw, 2rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    line-height: 1.22;
+    letter-spacing: -0.012em;
+  }
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   .lead {
     font-size: clamp(1.1rem, 1.6vw, 1.3rem);
@@ -128,24 +130,22 @@ body {
   .rotulo {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-cobre-escuro);
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-patina);
   }
   .rotulo::before {
     content: "";
-    width: 1.9rem;
-    height: 6px;
+    width: 1.1rem;
+    height: 4px;
     border-radius: 99px;
     background: var(--cano-h);
     flex: none;
   }
   .escuro .rotulo {
-    color: var(--color-cobre-claro);
+    color: var(--color-agua);
   }
   .texto-corrido > * + * {
     margin-top: 1.1em;
@@ -167,14 +167,10 @@ body {
 
   /* ── Superfícies ── */
   .escuro {
-    background-color: var(--color-tinta);
+    background-color: var(--color-patina-escura);
     color: var(--color-osso);
   }
-  .brilho {
-    background-image:
-      radial-gradient(60rem 40rem at 85% -10%, rgb(31 82 71 / 0.55), transparent 60%),
-      radial-gradient(40rem 30rem at -10% 110%, rgb(180 100 58 / 0.16), transparent 60%);
-  }
+  /* .grao ficou neutro (opacidade 0): fundo liso passa mais confiança que textura */
   .grao {
     position: relative;
     isolation: isolate;
@@ -185,19 +181,19 @@ body {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.07;
+    opacity: 0;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .papel {
     background-color: var(--color-osso);
   }
   .cartao {
-    border-radius: 1.75rem;
+    border-radius: 1.1rem;
     background: var(--color-osso);
     border: 1px solid var(--color-linha);
   }
   .escuro .cartao {
-    background: var(--color-tinta-2);
+    background: rgb(255 255 255 / 0.05);
     border-color: var(--color-linha-escura);
   }
 
@@ -223,8 +219,8 @@ body {
     gap: 0.7rem;
     min-height: 3.4rem;
     padding: 0.85rem 1.6rem;
-    border-radius: 999px;
-    font-weight: 600;
+    border-radius: 0.85rem;
+    font-weight: 650;
     font-size: 1rem;
     line-height: 1.2;
     text-align: center;

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { empresa } from "@/config/empresa";
 import { servicos } from "@/content/servicos";
+import { caminhoCidade } from "@/content/cidades";
 import { meta, schemaBreadcrumb, schemaPagina } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Titulo } from "@/components/ui/Titulo";
@@ -35,7 +36,7 @@ export default function Area() {
             imediato
             texto="Encanador em Curitiba e região metropolitana."
             destaque="região metropolitana."
-            className="display mt-6 max-w-5xl text-[clamp(3rem,8.4vw,7rem)]"
+            className="display mt-6 max-w-5xl text-[clamp(2.3rem,5.4vw,4.3rem)]"
           />
           <p className="lead entra mt-8 max-w-2xl text-nevoa" style={{ ["--d" as string]: "0.5s" }}>
             A Máxima vai até a sua casa, condomínio ou empresa{empresa.atende24h ? ", a qualquer hora do dia ou da noite" : ""}.
@@ -48,14 +49,18 @@ export default function Area() {
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <CabecaSecao rotulo="Cidades atendidas" id="titulo-cidades" titulo="Onde a Máxima chega" destaque="chega" className="lg:col-span-4" />
           <div className="lg:col-span-8">
-            <p className="font-display text-[clamp(3.4rem,10vw,7.5rem)] italic leading-none text-cobre-escuro" data-surge>
-              {principal}
-            </p>
+            <Link href="/" className="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-cobre-escuro" data-surge>
+              Encanador em {principal}
+            </Link>
             <ul className="mt-8 grid border-t border-linha sm:grid-cols-2">
               {outras.map((c) => (
-                <li key={c} data-surge className="flex items-baseline justify-between border-b border-linha py-5 sm:odd:pr-8 sm:even:pl-8">
-                  <span className="font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-none">{c}</span>
-                  <span className="font-mono text-xs text-musgo">PR</span>
+                <li key={c} data-surge className="border-b border-linha sm:odd:pr-8 sm:even:pl-8">
+                  <Link href={caminhoCidade(c)} className="group flex items-baseline justify-between gap-4 py-5">
+                    <span className="font-display text-[clamp(1.4rem,2.4vw,1.8rem)] leading-tight group-hover:text-cobre-escuro">
+                      Encanador em {c}
+                    </span>
+                    <span className="text-sm text-musgo">PR</span>
+                  </Link>
                 </li>
               ))}
             </ul>

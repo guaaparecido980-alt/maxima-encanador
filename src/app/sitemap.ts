@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/config/empresa";
 import { servicos } from "@/content/servicos";
+import { cidades } from "@/content/cidades";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixas = [
@@ -18,6 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/servicos/${s.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.85,
+    })),
+    ...cidades.map((c) => ({
+      url: `${siteUrl}/encanador/${c.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }

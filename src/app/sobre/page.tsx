@@ -37,7 +37,7 @@ export default function Sobre() {
               imediato
               texto="Resolver na causa, não no sintoma."
               destaque="não no sintoma."
-              className="display mt-6 text-[clamp(3rem,8.4vw,7rem)]"
+              className="display mt-6 text-[clamp(2.3rem,5.4vw,4.3rem)]"
             />
           </div>
           <div className="hidden lg:col-span-3 lg:col-start-10 lg:block">
@@ -73,7 +73,7 @@ export default function Sobre() {
           <ul className="mt-14 grid gap-4 md:grid-cols-2">
             {empresa.compromissos.map((c, i) => (
               <li key={c.titulo} className="cartao p-8 sm:p-10" data-surge>
-                <span className="font-display text-[3rem] italic leading-none text-cobre">{i + 1}.</span>
+                <span className="font-display text-[3rem] leading-none text-cobre">{i + 1}.</span>
                 <h3 className="h3 mt-5 text-tinta">{c.titulo}</h3>
                 <p className="mt-3 text-musgo">{c.texto}</p>
               </li>
@@ -88,7 +88,7 @@ export default function Sobre() {
           <ol className="lg:col-span-7">
             {etapasAtendimento.map((e, i) => (
               <li key={e.titulo} data-surge className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-linha py-8">
-                <span className="font-display text-[2.4rem] italic leading-none text-cobre">{i + 1}</span>
+                <span className="font-display text-[2.4rem] leading-none text-cobre">{i + 1}</span>
                 <div>
                   <h3 className="h3 text-tinta">{e.titulo}</h3>
                   <p className="mt-2 text-musgo">{e.texto}</p>

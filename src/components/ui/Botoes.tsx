@@ -42,7 +42,7 @@ type Props = {
 /**
  * Botão principal: abre o WhatsApp com a mensagem do contexto.
  * Sem WhatsApp configurado → leva ao formulário de /contato (nunca número falso).
- * data-ima = efeito magnético no desktop.
+ * = efeito magnético no desktop.
  */
 export function BotaoWhats({ mensagem, servico, local, variante = "cobre", rotulo, className = "" }: Props) {
   const wa = linkWhatsApp(mensagem);
@@ -54,7 +54,7 @@ export function BotaoWhats({ mensagem, servico, local, variante = "cobre", rotul
         target="_blank"
         rel="noopener noreferrer"
         className={cls}
-        data-ima
+       
         data-evento="whatsapp_click"
         data-servico={servico}
         data-local={local}
@@ -66,7 +66,7 @@ export function BotaoWhats({ mensagem, servico, local, variante = "cobre", rotul
     );
   }
   return (
-    <Link href="/contato#formulario" className={cls} data-ima data-evento="cta_contato" data-servico={servico} data-local={local}>
+    <Link href="/contato#formulario" className={cls} data-evento="cta_contato" data-servico={servico} data-local={local}>
       {rotulo ?? "Pedir atendimento"}
       <Seta />
     </Link>
@@ -77,7 +77,7 @@ export function BotaoLigar({ local, variante = "linha", className = "" }: { loca
   const tel = linkTelefone();
   if (!tel) return null;
   return (
-    <a href={tel} className={`btn btn-${variante} ${className}`} data-ima data-evento="telefone_click" data-local={local}>
+    <a href={tel} className={`btn btn-${variante} ${className}`} data-evento="telefone_click" data-local={local}>
       <IconeFone />
       Ligar {telefoneFormatado(empresa.telefone)}
     </a>

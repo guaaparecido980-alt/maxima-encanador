@@ -9,6 +9,8 @@ const rotas = [
   "/contato",
   "/politica-de-privacidade",
   ...servicos.map((s) => `/servicos/${s.slug}`),
+  "/encanador/colombo",
+  "/encanador/sao-jose-dos-pinhais",
 ];
 
 function coletarErros(page: Page) {

@@ -27,7 +27,6 @@ export default async function PaginaServico({ params }: PageProps<"/servicos/[sl
   const s = getServico(slug);
   if (!s) notFound();
 
-  const indice = servicos.findIndex((x) => x.slug === s.slug);
   const relacionados = s.relacionados.map(getServico).filter((x) => x !== undefined);
   const caminho = `/servicos/${s.slug}`;
   const migalhas = [
@@ -47,7 +46,7 @@ export default async function PaginaServico({ params }: PageProps<"/servicos/[sl
           <div className="lg:col-span-8">
             <Migalhas itens={migalhas} claro />
             <p className="rotulo entra mt-10" style={{ ["--d" as string]: "0.05s" }}>
-              {String(indice + 1).padStart(2, "0")} · {s.nome}
+              {s.nome}
             </p>
             <Titulo
               as="h1"
@@ -55,7 +54,7 @@ export default async function PaginaServico({ params }: PageProps<"/servicos/[sl
               imediato
               texto={s.h1}
               destaque={s.destaque}
-              className="display mt-6 text-[clamp(3rem,8.4vw,7rem)]"
+              className="display mt-6 text-[clamp(2.3rem,5.4vw,4.3rem)]"
             />
             <p className="lead entra mt-8 max-w-2xl text-nevoa" style={{ ["--d" as string]: "0.5s" }}>
               {s.chamada}
@@ -110,7 +109,7 @@ export default async function PaginaServico({ params }: PageProps<"/servicos/[sl
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   {s.frentes.map((f) => (
                     <article key={f.nome} className="cartao p-6" data-surge>
-                      <h3 className="font-display text-[1.6rem] italic leading-tight text-cobre-escuro">{f.nome}</h3>
+                      <h3 className="font-display text-[1.6rem] leading-tight text-cobre-escuro">{f.nome}</h3>
                       <p className="mt-3 text-[0.98rem] text-musgo">{f.texto}</p>
                     </article>
                   ))}
@@ -128,7 +127,7 @@ export default async function PaginaServico({ params }: PageProps<"/servicos/[sl
           <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {s.etapas.map((e, i) => (
               <li key={e.titulo} className="cartao relative overflow-hidden p-7" data-surge>
-                <span className="font-display text-[4.2rem] italic leading-none text-cobre/25">{i + 1}</span>
+                <span className="font-display text-[4.2rem] leading-none text-cobre/25">{i + 1}</span>
                 <h3 className="mt-4 text-[1.15rem] font-semibold text-tinta">{e.titulo}</h3>
                 <p className="mt-2 text-[0.97rem] text-musgo">{e.texto}</p>
               </li>

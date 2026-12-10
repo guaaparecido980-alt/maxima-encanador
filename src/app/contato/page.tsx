@@ -37,7 +37,7 @@ export default function Contato() {
               imediato
               texto="Conta pra gente o que está acontecendo."
               destaque="o que está acontecendo."
-              className="display mt-6 text-[clamp(3rem,8vw,6.8rem)]"
+              className="display mt-6 text-[clamp(2.3rem,5.4vw,4.3rem)]"
             />
           </div>
           <div className="entra flex flex-col gap-3 lg:col-span-4 lg:col-start-9" style={{ ["--d" as string]: "0.5s" }}>

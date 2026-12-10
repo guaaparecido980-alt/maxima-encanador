@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { empresa, siteUrl, linkWhatsApp, linkTelefone, telefoneFormatado } from "@/config/empresa";
 import { Cabecalho } from "@/components/layout/Cabecalho";
@@ -15,11 +15,9 @@ import { Marca } from "@/components/marca/Marca";
 
 /** Site 100% estático (output: "export"): HTML pronto gerado no build. */
 
-const serif = Instrument_Serif({
-  variable: "--font-serif",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"], // "latin" já cobre os acentos do português
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 const geist = Geist({
@@ -54,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d1714",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -65,7 +63,7 @@ const scriptMovimento = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${serif.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${archivo.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptMovimento }} />
       </head>

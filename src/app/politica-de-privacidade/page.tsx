@@ -27,7 +27,7 @@ export default function Privacidade() {
       <section className="escuro brilho grao" aria-labelledby="titulo-pagina">
         <div className="wrap pb-16 pt-32 md:pt-40">
           <Migalhas itens={migalhas} claro />
-          <h1 id="titulo-pagina" className="display mt-10 text-[clamp(2.8rem,7vw,5.5rem)]">
+          <h1 id="titulo-pagina" className="display mt-10 text-[clamp(2.3rem,5.4vw,4.3rem)]">
             Política de <em>privacidade</em>
           </h1>
           <p className="mt-5 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-nevoa">Atualizada em {atualizadaEm}</p>

@@ -14,7 +14,7 @@ import { usePathname } from "next/navigation";
  *  - [data-manometro]         ponteiro avança pelas etapas
  *  - [data-paralaxe]          deslocamento discreto
  *  - [data-ima]               botão magnético (só mouse)
- * Rolagem suave (Lenis) só com mouse. Com "reduzir movimento", nada disso roda.
+ * Com "reduzir movimento", nada disso roda.
  * Tudo começa depois do load + ocioso, em etapas curtas (sem travar o toque).
  */
 export function Movimento() {
@@ -31,11 +31,8 @@ export function Movimento() {
     const iniciar = async () => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
-      const [{ gsap }, { ScrollTrigger }, lenisMod] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-        mouse ? import("lenis") : Promise.resolve(null),
-      ]);
+      // Rolagem nativa (sem Lenis): é a mais previsível para quem chega com pressa
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelado) return;
       gsap.registerPlugin(ScrollTrigger);
 
@@ -45,19 +42,6 @@ export function Movimento() {
         limpezas.push(() => ctx.revert());
         await folga();
       };
-
-      // Rolagem suave com mouse (no toque, a rolagem nativa do celular já é a melhor)
-      if (lenisMod) {
-        const lenis = new lenisMod.default({ lerp: 0.1, anchors: { offset: -96 } });
-        lenis.on("scroll", ScrollTrigger.update);
-        const tick = (t: number) => lenis.raf(t * 1000);
-        gsap.ticker.add(tick);
-        gsap.ticker.lagSmoothing(0);
-        limpezas.push(() => {
-          gsap.ticker.remove(tick);
-          lenis.destroy();
-        });
-      }
 
       await etapa(() => {
         html.classList.add("gsap-ok");
